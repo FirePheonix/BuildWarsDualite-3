@@ -1,15 +1,15 @@
+"use client"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { jobs as allJobs } from "@/data/jobs"
 import { JobList } from "@/components/job-list"
 import { JobFilters, type JobFiltersState, useFilteredJobs } from "@/components/job-filters"
 import { Suspense } from "react"
+import { useState } from "react"
 
 function JobsBrowser() {
   return <JobsBrowserClient />
 }
-;("use client")
-import { useState } from "react"
 
 function JobsBrowserClient() {
   const [filters, setFilters] = useState<JobFiltersState>({ keyword: "", location: "", type: "" })
